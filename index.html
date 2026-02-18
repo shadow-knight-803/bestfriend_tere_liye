@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Best Friend 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #e8556d;
+    --blush: #fce4ec;
+    --cream: #fff8f5;
+    --mauve: #c2768a;
+    --dark: #2d1f24;
+    --gold: #e8b86d;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .hearts-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .heart-float {
+    position: absolute;
+    animation: floatUp linear infinite;
+    opacity: 0.15;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(20deg); opacity: 0; }
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .letter-envelope {
+    font-size: 4rem;
+    animation: bounce 2s ease-in-out infinite;
+    margin-bottom: 1rem;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--rose); font-style: italic; }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--mauve);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .scroll-hint {
+    color: var(--mauve);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+  /* MEMORIES SECTION */
+  .memories-section {
+    padding: 4rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+  .section-sub {
+    color: var(--mauve);
+    margin-bottom: 2.5rem;
+    font-size: 0.95rem;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .photo-card.big { grid-column: span 2; grid-row: span 2; }
+
+  .photo-card {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid white;
+    box-shadow: 0 4px 20px rgba(232, 85, 109, 0.12);
+    background: var(--blush);
+  }
+  .photo-card:hover {
+    transform: scale(1.03) rotate(-1deg);
+    box-shadow: 0 8px 30px rgba(232, 85, 109, 0.28);
+  }
+
+  .photo-card:not(.big) { aspect-ratio: 1; }
+
+  .photo-card img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+
+  .caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(45,31,36,0.65));
+    color: white;
+    font-size: 0.8rem;
+    padding: 1.5rem 0.75rem 0.75rem;
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .photo-memory-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--mauve);
+    font-size: 0.95rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  /* LETTER SECTION */
+  .letter-section {
+    background: white;
+    margin: 2rem auto;
+    max-width: 640px;
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 8px 40px rgba(232, 85, 109, 0.1);
+    border: 1px solid #fce4ec;
+    position: relative;
+  }
+  .letter-section::before {
+    content: '❝';
+    position: absolute;
+    top: -1rem; left: 2rem;
+    font-size: 4rem;
+    color: var(--blush);
+    line-height: 1;
+  }
+
+  .letter-section p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--dark);
+    font-style: italic;
+  }
+
+  .letter-section .signature {
+    margin-top: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--rose);
+    font-size: 1.3rem;
+    text-align: right;
+    font-style: normal;
+  }
+
+  /* THE BIG QUESTION */
+  .question-section {
+    padding: 4rem 2rem 6rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .question-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+  .question-section .heart-line {
+    color: var(--rose);
+    font-size: 1.5rem;
+    margin-bottom: 2.5rem;
+    display: block;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 120px;
+  }
+
+  /* YES button grows bigger with each No attempt */
+  .btn-yes {
+    background: var(--rose);
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 20px rgba(232, 85, 109, 0.4);
+    animation: yesPulse 2s ease-in-out infinite;
+    z-index: 2;
+    position: relative;
+  }
+  .btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(232, 85, 109, 0.6);
+  }
+  @keyframes yesPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(232, 85, 109, 0.4); }
+    50% { box-shadow: 0 4px 40px rgba(232, 85, 109, 0.7); }
+  }
+
+  /* NO button — starts in normal flow, then runs away via fixed */
+  .btn-no {
+    background: transparent;
+    color: var(--mauve);
+    border: 2px solid var(--mauve);
+    padding: 0.9rem 2.2rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    position: relative; /* starts in normal flow */
+    transition: left 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                top 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                font-size 0.2s, opacity 0.3s;
+    z-index: 1000;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .btn-no:hover { cursor: not-allowed; }
+
+  /* Tooltip message above the No button */
+  #noTooltip {
+    position: fixed;
+    background: var(--dark);
+    color: white;
+    font-size: 0.78rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    pointer-events: none;
+    z-index: 1001;
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  #noTooltip.show { opacity: 1; }
+
+  /* SUCCESS STATE */
+  .success-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeIn 0.8s ease forwards;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+  .success-state .big-emoji { font-size: 5rem; }
+  .success-state h3 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--rose); }
+  .success-state p { color: var(--mauve); font-size: 1.1rem; }
+
+  /* Confetti */
+  #confetti-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 999; display: none;
+  }
+
+  @keyframes pleadBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--blush); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .photo-card.big { grid-column: span 2; }
+    .letter-section { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="hearts-bg" id="heartsContainer"></div>
+<div id="noTooltip"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="letter-envelope">💌</div>
+    <h1>Hello! <em>Madam ji</em>,<br>Happiest Birthday</h1>
+    <p>Maana sab sahi nahi hai lekin tere liye kuch bnaya hai, ek bar dekh n jara 🌸</p>
+    <span class="scroll-hint">↓ scroll down ↓</span>
+  </section>
+
+  <!-- MEMORIES -->
+  <section class="memories-section">
+    <h2 class="section-title">Our Little Universe</h2>
+    <p class="section-sub">Some of my favorite memories with you 🎀</p>
+
+    <div class="photo-grid">
+      <div class="photo-card big">
+        <img src="photos/photo1.jpeg" alt="Our best moment">
+        <div class="caption">Our best moment ✨</div>
+      </div>
+      <div class="photo-card">
+        <img src="photos/photo2.jpeg" alt="your personal photographer">
+        <div class="caption">your personal photographer</div>
+      </div>
+      <div class="photo-card">
+        <img src="photos/photo3.jpeg" alt="mahenge saline water wale moments">
+        <div class="caption">mahenge saline water wale moments</div>
+      </div>
+      <div class="photo-card">
+        <img src="photos/photo4.jpeg" alt="bat se muh thod dungi moments">
+        <div class="caption">bat se muh thod dungi moments</div>
+      </div>
+      <div class="photo-card">
+        <img src="photos/photo5.jpeg" alt="mai ninja hathori">
+        <div class="caption">mai ninja hathori</div>
+      </div>
+    </div>
+    <p class="photo-memory-text">Every picture tells the story of how lucky I am to have you 🎀</p>
+  </section>
+
+  <!-- LETTER -->
+  <div class="letter-section">
+    <p>
+      Dekh jada kuch nahi bolunga, mujhse jada tu mujhe janti hai. Maan ja n tere bina sab kharab ho raha hai, tu janti hai n ek teri dosti hai jo maine iss college me aake kamai hai jispe mujhe garv hai🌸
+    </p>
+    <div class="signature">— Your dustbin, personal photographer and kitchen assistant (still and always) 💕</div>
+  </div>
+
+  <!-- THE QUESTION -->
+  <section class="question-section">
+    <h2>Can we be best friends again?</h2>
+    <span class="heart-line">💗</span>
+
+    <div class="btn-group" id="btnGroup">
+      <button class="btn-yes" id="yesBtn" onclick="sayYes()">Yes, obviously!! 🥹</button>
+      <button class="btn-no" id="noBtn">No 🙅‍♀️</button>
+    </div>
+
+    <p id="pleadMsg" style="margin-top:1.8rem; font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--mauve); font-style:italic; opacity:0; transition:opacity 0.8s ease; animation: pleadBounce 1.5s ease-in-out infinite;">
+            kahe kaafa aise
+            chul se bulbul
+            kahe n tu maane batiya
+       🙏 Please maan ja n madam ji 🙏
+    </p>
+
+    <div class="success-state" id="successState">
+      <div class="big-emoji">🎉💕🎉</div>
+      <h3>YAY!! Best friends forever!</h3>
+      <p>Mujhe hamesha se pta tha tu maan jayegi, aalhir mera copyright jo hai madam! 🥰</p>
+    </div>
+  </section>
+
+</div>
+
+
+<script>
+  // ── Floating hearts background ──────────────────────────────────────
+  const container = document.getElementById('heartsContainer');
+  const emojis = ['💗','💕','💖','🌸','✨','💝','🎀'];
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
+    h.style.animationDelay = (-Math.random() * 20) + 's';
+    h.style.fontSize = (0.8 + Math.random() * 1.5) + 'rem';
+    container.appendChild(h);
+  }
+
+  // ── NO button logic ─────────────────────────────────────────────────
+  const noBtn   = document.getElementById('noBtn');
+  const yesBtn  = document.getElementById('yesBtn');
+  const tooltip = document.getElementById('noTooltip');
+
+  let attempts    = 0;
+  let yesFontSize = 1.3;
+  let hasEscaped  = false; // track if we've switched to fixed yet
+
+  const taunts = [
+    "Maan ja n 😇",
+    "chote chote pairo se kaha tak bhagegi 🏃‍♀️",
+    "maan ja 🙏",
+    "kaahe kafa aise",
+    "chulbul se bulbul 🌀",
+    "kahe n maane tu batiya 🙈",
+    "Sorry n yaar 🥺",
+    "madam ek baar bta de tarkib tujhe manane ki",
+    "hm zindagi amanat rakh denge",
+    "tu bas keemat bta pahle jasie muskrane ki",
+  ];
+
+  const tooltipMsgs = [
+    "psst… just click Yes 👀",
+    "this button doesn't want to be clicked 😇",
+    "literally running away from you rn 💅",
+    "I told you~ 🙈",
+    "your bestie misses you btw 🥺",
+    "the Yes button is RIGHT THERE…",
+    "ok but also… Yes is a great option 💕",
+  ];
+
+  function runAway(e) {
+    if (e) e.preventDefault();
+    attempts++;
+
+    const btnW = noBtn.offsetWidth  || 110;
+    const btnH = noBtn.offsetHeight || 50;
+    const vw   = window.innerWidth;
+    const vh   = window.innerHeight;
+    const margin = 16;
+
+    // On first escape: grab current screen position, switch to fixed
+    if (!hasEscaped) {
+      const rect = noBtn.getBoundingClientRect();
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = rect.left + 'px';
+      noBtn.style.top  = rect.top  + 'px';
+      noBtn.style.margin = '0';
+      hasEscaped = true;
+      // Force reflow so transition doesn't jump
+      noBtn.getBoundingClientRect();
+    }
+
+    const curLeft = parseFloat(noBtn.style.left) || vw / 2;
+    const curTop  = parseFloat(noBtn.style.top)  || vh / 2;
+
+    // Pick a spot far from current position
+    let newX, newY, dist, tries = 0;
+    do {
+      newX = margin + Math.random() * (vw - btnW - margin * 2);
+      newY = margin + Math.random() * (vh - btnH - margin * 2);
+      dist = Math.hypot(newX - curLeft, newY - curTop);
+      tries++;
+    } while (dist < 200 && tries < 30);
+
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top  = newY + 'px';
+
+    // Shrink No, fade it
+    const shrink  = Math.max(0.55, 1.1 - attempts * 0.07);
+    const fadeOut = Math.max(0.12, 1   - attempts * 0.10);
+    noBtn.style.fontSize = shrink + 'rem';
+    noBtn.style.opacity  = fadeOut;
+    noBtn.textContent    = taunts[Math.min(attempts - 1, taunts.length - 1)];
+
+    // Grow Yes button — more tempting each time
+    yesFontSize = Math.min(2.2, yesFontSize + 0.12);
+    yesBtn.style.fontSize = yesFontSize + 'rem';
+    yesBtn.style.padding  = `${1 + attempts * 0.05}rem ${3 + attempts * 0.1}rem`;
+
+    // Show tooltip near escaped position
+    showTooltip(newX + btnW / 2, newY - 12);
+
+    // Show pleading message after first attempt
+    if (attempts === 1) {
+      document.getElementById('pleadMsg').style.opacity = '1';
+    }
+
+    // After 9 attempts, bye bye No button
+    if (attempts >= 9) {
+      noBtn.style.fontSize = '0.4rem';
+      noBtn.style.opacity  = '0.08';
+      noBtn.style.pointerEvents = 'none';
+      setTimeout(() => { noBtn.style.display = 'none'; }, 500);
+    }
+  }
+
+  function showTooltip(x, y) {
+    const msg = tooltipMsgs[Math.min(Math.floor(attempts / 1.5), tooltipMsgs.length - 1)];
+    tooltip.textContent = msg;
+    tooltip.style.left  = x + 'px';
+    tooltip.style.top   = y + 'px';
+    tooltip.classList.add('show');
+    clearTimeout(tooltip._timer);
+    tooltip._timer = setTimeout(() => tooltip.classList.remove('show'), 1800);
+  }
+
+  // Fire on hover AND click AND touch
+  noBtn.addEventListener('mouseenter', runAway);
+  noBtn.addEventListener('click',      runAway);
+  noBtn.addEventListener('touchstart', runAway, { passive: false });
+
+  // ── YES button ───────────────────────────────────────────────────────
+  function sayYes() {
+    noBtn.style.display = 'none';
+    document.getElementById('btnGroup').style.display = 'none';
+    const s = document.getElementById('successState');
+    s.style.display = 'flex';
+    launchConfetti();
+  }
+
+  // ── Confetti ─────────────────────────────────────────────────────────
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    canvas.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#e8556d','#f9a8d4','#fce4ec','#e8b86d','#c2768a','#ffffff','#ffcdd2'];
+    const pieces = Array.from({ length: 200 }, () => ({
+      x: Math.random() * canvas.width,
+      y: -10 - Math.random() * 200,
+      r: 4 + Math.random() * 7,
+      d: 1.5 + Math.random() * 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      tiltAngle: Math.random() * Math.PI * 2,
+      tiltSpeed: 0.08 + Math.random() * 0.12,
+      shape: Math.random() > 0.5 ? 'rect' : 'circle',
+    }));
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of pieces) {
+        p.tiltAngle += p.tiltSpeed;
+        p.y += p.d;
+        p.x += Math.sin(p.tiltAngle) * 2.5;
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, 1 - frame / 220);
+        if (p.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r / 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const tilt = Math.sin(p.tiltAngle) * 12;
+          ctx.fillRect(p.x + tilt, p.y, p.r, p.r * 0.55);
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (++frame < 240) requestAnimationFrame(draw);
+      else { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.style.display = 'none'; }
+    }
+    draw();
+  }
+</script>
+</body>
+</html>
